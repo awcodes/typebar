@@ -128,16 +128,21 @@ function render(wrapper, element) {
 
     const easyMDEContainer = wrapper.querySelector('.EasyMDEContainer')
     if (easyMDEContainer) {
-        const isFullscreen = easyMDEContainer.classList.contains('tb-fullscreen')
+        const isFullscreen =
+            easyMDEContainer.classList.contains('tb-fullscreen')
 
         const fsButton = document.createElement('button')
         fsButton.type = 'button'
         fsButton.textContent = '⛶'
         fsButton.className = 'tb-fs-btn' + (isFullscreen ? ' tb-fs-active' : '')
-        fsButton.setAttribute('aria-label', isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen')
+        fsButton.setAttribute(
+            'aria-label',
+            isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen',
+        )
 
         bindButton(fsButton, container, () => {
-            const wasFullscreen = easyMDEContainer.classList.contains('tb-fullscreen')
+            const wasFullscreen =
+                easyMDEContainer.classList.contains('tb-fullscreen')
 
             if (!wasFullscreen) {
                 savedScrollY = window.scrollY
@@ -146,11 +151,17 @@ function render(wrapper, element) {
             const active = easyMDEContainer.classList.toggle('tb-fullscreen')
             document.body.classList.toggle('tb-fullscreen-active', active)
             fsButton.classList.toggle('tb-fs-active', active)
-            fsButton.setAttribute('aria-label', active ? 'Exit fullscreen' : 'Enter fullscreen')
+            fsButton.setAttribute(
+                'aria-label',
+                active ? 'Exit fullscreen' : 'Enter fullscreen',
+            )
 
             if (active) {
                 requestAnimationFrame(() => {
-                    const cm = easyMDEContainer.querySelector('.CodeMirror')?.CodeMirror
+                    const cm =
+                        easyMDEContainer.querySelector(
+                            '.CodeMirror',
+                        )?.CodeMirror
                     if (cm) cm.scrollIntoView(cm.getCursor())
                 })
             } else {
@@ -214,13 +225,17 @@ function bindButton(button, scrollContainer, action) {
     // so preventDefault() here prevents keyboard dismissal on iPhone/iPad.
     // We record the scroll position so touchmove can drive it manually —
     // preventDefault() also cancels native scrolling, so we do it ourselves.
-    button.addEventListener('touchstart', (event) => {
-        event.preventDefault()
-        pressing = true
-        moved = false
-        startX = event.touches[0].clientX
-        startScrollLeft = scrollContainer.scrollLeft
-    }, { passive: false })
+    button.addEventListener(
+        'touchstart',
+        (event) => {
+            event.preventDefault()
+            pressing = true
+            moved = false
+            startX = event.touches[0].clientX
+            startScrollLeft = scrollContainer.scrollLeft
+        },
+        { passive: false },
+    )
 
     button.addEventListener('touchmove', (event) => {
         const dx = event.touches[0].clientX - startX
@@ -250,8 +265,12 @@ function bindButton(button, scrollContainer, action) {
         action()
     })
 
-    button.addEventListener('pointerup', () => { pressing = false })
-    button.addEventListener('pointercancel', () => { pressing = false })
+    button.addEventListener('pointerup', () => {
+        pressing = false
+    })
+    button.addEventListener('pointercancel', () => {
+        pressing = false
+    })
 }
 
 function insert(element, key, pair = null) {
